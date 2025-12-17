@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Formulaire de Contact - EB DIGITAL SERVICES</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #1e40af 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.4);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #60a5fa;
+            font-size: 2rem;
+        }
+
+        .info {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .info i {
+            color: #60a5fa;
+            margin-right: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #475569;
+            background: rgba(15, 23, 42, 0.7);
+            color: #f1f5f9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.6);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1.2rem 1.8rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            z-index: 3000;
+            animation: slideIn 0.4s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            max-width: 400px;
+            font-size: 1rem;
+        }
+
+        .notification.success {
+            background: #10b981;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .notification.error {
+            background: #ef4444;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .notification i {
+            font-size: 1.5rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .status {
+            margin-top: 2rem;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.success {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid #10b981;
+            color: #10b981;
+        }
+
+        .status.error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-envelope"></i> Test Formulaire de Contact</h1>
+        
+        <div class="info">
+            <p><i class="fas fa-info-circle"></i> <strong>Email de destination :</strong> idrissessofi10@gmail.com</p>
+            <p style="margin-top: 0.5rem;"><i class="fas fa-check-circle"></i> Ce formulaire envoie un vrai email à votre adresse.</p>
+        </div>
+
+        <form id="testForm">
+            <div class="form-group">
+                <label for="name">Nom complet *</label>
+                <input type="text" id="name" name="from_name" placeholder="Ex: Mohamed Ahmed" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Votre email *</label>
+                <input type="email" id="email" name="from_email" placeholder="Ex: exemple@gmail.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Sujet *</label>
+                <input type="text" id="subject" name="subject" placeholder="Ex: Demande de devis" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" placeholder="Écrivez votre message ici..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">
+                <i class="fas fa-paper-plane"></i> Envoyer le test
+            </button>
+        </form>
+
+        <div id="status" class="status"></div>
+    </div>
+
+    <script>
+        // Initialiser EmailJS
+        (function() {
+            emailjs.init("IiQQKDXg3TfBKHahe");
+        })();
+
+        // Gestion du formulaire
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalHTML = submitBtn.innerHTML;
+            const statusDiv = document.getElementById('status');
+            
+            // Désactiver le bouton
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+            submitBtn.disabled = true;
+            statusDiv.classList.remove('show');
+            
+            // Paramètres de l'email
+            const templateParams = {
+                from_name: this.querySelector('#name').value,
+                from_email: this.querySelector('#email').value,
+                subject: this.querySelector('#subject').value,
+                message: this.querySelector('#message').value,
+                to_email: 'idrissessofi10@gmail.com'
+            };
+            
+            // Envoyer l'email
+            emailjs.send('service_1bvj11p', 'template_wj6pnnv', templateParams)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    
+                    // Afficher notification de succès
+                    showNotification('✅ Email envoyé avec succès ! Vérifiez idrissessofi10@gmail.com', 'success');
+                    
+                    // Afficher status
+                    statusDiv.className = 'status success show';
+                    statusDiv.innerHTML = '<i class="fas fa-check-circle"></i> Email envoyé ! Vérifiez votre boîte mail (et le dossier spam si besoin).';
+                    
+                    // Réinitialiser le formulaire
+                    document.getElementById('testForm').reset();
+                    
+                    // Réactiver le bouton
+                    submitBtn.innerHTML = originalHTML;
+                    submitBtn.disabled = false;
+                    
+                }, function(error) {
+                    console.log('FAILED...', error);
+                    
+                    // Afficher notification d'erreur
+                    showNotification('❌ Erreur lors de l\'envoi : ' + JSON.stringify(error), 'error');
+                    
+                    // Afficher status
+                    statusDiv.className = 'status error show';
+                    statusDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Erreur : ' + JSON.stringify(error);
+                    
+                    // Réactiver le bouton
+                    submitBtn.innerHTML = originalHTML;
+                    submitBtn.disabled = false;
+                });
+        });
+
+        // Fonction pour afficher les notifications
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            const icon = type === 'success' ? 'check-circle' : 'exclamation-triangle';
+            
+            notification.innerHTML = `
+                <i class="fas fa-${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideIn 0.4s ease reverse';
+                setTimeout(() => notification.remove(), 400);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
+
+

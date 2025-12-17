@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EB DIGITAL SERVICES - Solutions Digitales Professionnelles</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <div class="nav-img">
+                <img src="cropped-PRO-TECH-DIGITAL-e1758063265972-removebg-preview - Copie.png " alt="">
+            </div>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="#accueil" class="nav-link">Accueil</a></li>
+            <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+            <li class="nav-item"><a href="#produits" class="nav-link">Produits</a></li>
+            <li class="nav-item"><a href="#apropos" class="nav-link">À propos</a></li>
+            <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="cart-icon" id="cartIcon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </div>
+</nav>
+
+<!-- Modal Panier -->
+<div class="cart-modal" id="cartModal">
+    <div class="cart-modal-content">
+        <div class="cart-modal-header">
+            <h2><i class="fas fa-shopping-cart"></i> Mon Panier</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Votre panier est vide</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total:</strong>
+                <span id="cartTotal">0,00 MAD</span>
+            </div>
+            <button class="btn btn-primary" id="checkoutBtn">Commander via WhatsApp</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Checkout -->
+<div class="checkout-modal" id="checkoutModal">
+    <div class="checkout-modal-content">
+        <div class="checkout-modal-header">
+            <h2><i class="fas fa-user"></i> Informations de livraison</h2>
+            <button class="close-checkout" id="closeCheckout">&times;</button>
+        </div>
+        <form class="checkout-form" id="checkoutForm">
+            <div class="form-group">
+                <label for="customerName">Nom complet *</label>
+                <input type="text" id="customerName" name="customerName" required>
+            </div>
+            <div class="form-group">
+                <label for="customerPhone">Téléphone *</label>
+                <input type="tel" id="customerPhone" name="customerPhone" required>
+            </div>
+            <div class="form-group">
+                <label for="customerEmail">Email</label>
+                <input type="email" id="customerEmail" name="customerEmail">
+            </div>
+            <div class="form-group">
+                <label for="customerAddress">Adresse de livraison *</label>
+                <textarea id="customerAddress" name="customerAddress" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="customerCity">Ville *</label>
+                <input type="text" id="customerCity" name="customerCity" required>
+            </div>
+            <div class="form-group">
+                <label for="customerNotes">Notes (optionnel)</label>
+                <textarea id="customerNotes" name="customerNotes" rows="2"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="fab fa-whatsapp"></i> Envoyer la commande
+            </button>
+        </form>
+    </div>
+</div>
+    <!-- Section Hero -->
+    <section id="accueil" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Transformez Votre Présence Digitale</h1>
+                <p class="hero-subtitle">EB DIGITAL SERVICES vous accompagne dans votre transformation numérique avec des solutions sur mesure et innovantes.</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">Nos Services</a>
+                    <a href="#contact" class="btn btn-secondary">Contactez-nous</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-graphic">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Services -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nos Services</h2>
+                <p>Des solutions complètes pour votre réussite digitale</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Développement Web</h3>
+                    <p>Sites web modernes, responsives et optimisés pour tous les appareils.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Applications Mobile</h3>
+                    <p>Applications iOS et Android personnalisées pour votre entreprise.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>E-commerce</h3>
+                    <p>Boutiques en ligne complètes avec gestion des commandes et paiements.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>SEO & Marketing</h3>
+                    <p>Optimisation pour les moteurs de recherche et stratégies marketing digital.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Design Graphique</h3>
+                    <p>Identité visuelle, logos, et supports de communication professionnels.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Solutions Cloud</h3>
+                    <p>Hébergement sécurisé et solutions cloud pour votre infrastructure.</p>
+                </div>
+            </div>
+            
+            <!-- Section Packs de Maintenance -->
+            <div class="section-header" style="margin-top: 80px;">
+                <h2>Tarification Contrat De Maintenance Informatique</h2>
+                <p>Choisissez le pack adapté à vos besoins</p>
+</div>
+            
+            <div class="packs-grid">
+                <div class="service-card2">
+                    <div class="service-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h3 style="padding: 10px; display: inline-block; color: rgb(156, 156, 250);">Pack Ticket D'intervention</h3>
+                    <table>
+    <tr>
+        <td colspan="2" style="padding-right: 20px;">
+            <ul>
+                <li style="margin-bottom: 5px;">Intervention Par Ticket</li><br>
+                <br>
+                <li style="margin-bottom: 5px;">Optimisation des postes de travail (netoyage et performance)</li><br>
+                <br>
+                <li style="margin-bottom: 5px;">Mise a jour des logiciels et systemes d'exploitation</li><br>
+                <br>
+                <li style="margin-bottom: 5px;">Assistance technique standard (reponse sous 8heures)</li><br>
+                <br>
+                <li style="margin-bottom: 5px;">(jusqu'a 10 equipement)</li><br>
+            </ul>
+        </td>
+    </tr>
+
+    <tr>
+        <td colspan="2" style="text-align: center; padding-top: 15px;">
+            <h2 style="border: 1px solid rgb(156, 156, 250); padding: 10px; display: inline-block; color: rgb(156, 156, 250);">800 DH HT/ Carnet de 6 Ticket</h2>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2" style="text-align: center; padding-top: 15px;">
+            <button class="btn btn-primary add-to-cart" data-name="Pack Ticket D'intervention - Carnet 6 Tickets" data-price="800" style="margin: 10px;">
+                <i class="fas fa-shopping-cart"></i> Ajouter au panier
+            </button>
+        </td>
+    </tr>
+</table>
+                </div>
+
+                 <div class="service-card2">
+                    <div class="service-icon">
+                        <i class="fas fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3 style="padding: 10px; display: inline-block; color: rgb(156, 156, 250);">Pack Essentiel</h3>
+                    <table>
+    <tr>
+        <td colspan="2" style="padding-right: 20px;">
+            <ul>
+                <li style="margin-bottom: 5px;">Verification mensuelle des equipement (materiel et logiciel)</li><br>
+                <br>
+                <li style="margin-bottom: 5px;">Mise a jour des logiciels et systemes d'exploitation</li><br>
+                <br>
+                <li style="margin-bottom: 5px;">Rapport mensuelle d'etat et recommandation</li><br>
+                <br>
+                <li style="margin-bottom: 5px;">Assistance technique standard (reponse sous 10heures)</li><br>
+                <br>
+                <li style="margin-bottom: 5px;">(jusqu'a 10 equipement)</li><br>
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2" style="text-align: center; padding-top: 15px;">
+            <h2 style="border: 1px solid rgb(156, 156, 250); padding: 10px; display: inline-block; color: rgb(156, 156, 250);">600 DH HT/ MOIS</h2>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2" style="text-align: center; padding-top: 15px;">
+            <button class="btn btn-primary add-to-cart" data-name="Pack Essentiel - Maintenance Mensuelle" data-price="600" style="margin: 10px;">
+                <i class="fas fa-shopping-cart"></i> Ajouter au panier
+            </button>
+        </td>
+    </tr>
+</table>
+                </div>
+
+                <div class="service-card1">
+                    <div class="service-icon">
+                        <i class="fas fa-crown"></i>
+
+                    </div>
+                    <h3 style="padding: 10px; display: inline-block; color: rgb(156, 156, 250);">Pack standard</h3>
+                    <table>
+    <tr>
+        <td colspan="2" style="padding-right: 20px;">
+            <ul>
+                <li style="margin-bottom: 5px;">Tous les services du Pack Essentiel</li><br>
+                <br>
+                <li style="margin-bottom: 5px;">Intervention en cas de panne (materiel et logiciel)</li><br>
+                <br>
+                <li style="margin-bottom: 5px;">Optimisation des postes de travail (nettoyage et performance)</li><br>
+                <br>
+                <li style="margin-bottom: 5px;">Assistance technique standard (reponse sous 8heures)</li><br>
+                <br>
+                <li style="margin-bottom: 5px;">Optimisation des postes de travail (nettoyage et performance)</li><br>
+                <br>
+                <li style="margin-bottom: 5px;">(jusqu'a 10 equipement)</li><br>
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2" style="text-align: center; padding-top: 15px;">
+            <h2 style="border: 1px solid rgb(156, 156, 250); padding: 10px; display: inline-block; color: rgb(156, 156, 250);">1000 DH HT/ MOIS</h2>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2" style="text-align: center; padding-top: 15px;">
+            <button class="btn btn-primary add-to-cart pack-gold" data-name="Pack Standard - Maintenance Premium" data-price="1000" style="margin: 10px;">
+                <i class="fas fa-crown"></i> Ajouter au panier
+            </button>
+        </td>
+    </tr>
+</table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Produits -->
+    <section id="produits" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nos Produits Informatiques</h2>
+                <p>Découvrez notre gamme complète de matériels informatiques de qualité</p>
+            </div>
+            <div class="product-filters">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="claviers">Claviers</button>
+                <button class="filter-btn" data-filter="souris">Souris</button>
+                <button class="filter-btn" data-filter="unites">Unités Centrales</button>
+                <button class="filter-btn" data-filter="ecrans">Écrans</button>
+                <button class="filter-btn" data-filter="accessoires">Accessoires</button>
+            </div>
+            <div class="products-grid">
+                <!-- Claviers -->
+                <div class="product-card" data-category="claviers">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=300&h=200&fit=crop" alt="Clavier Mécanique">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Clavier Mécanique Gaming</h3>
+                        <p>Clavier RGB avec switches mécaniques</p>
+                        <div class="product-price">350,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="Clavier Mécanique Gaming" data-price="350">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="claviers">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=300&h=200&fit=crop" alt="Clavier Bluetooth">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Clavier Bluetooth Sans Fil</h3>
+                        <p>Clavier compact et portable</p>
+                        <div class="product-price">249,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="Clavier Bluetooth Sans Fil" data-price="249">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <!-- Souris -->
+                <div class="product-card" data-category="souris">
+                    <div class="product-image">
+                        <img src="https://fun-esports.com/cdn/shop/files/Souris_Gamer_Sans-fil_Rapoo_VT9_Futuriste_1024x.jpg?v=1725707285" alt="Souris Gaming">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Souris Gaming RGB</h3>
+                        <p>Précision élevée, 12000 DPI</p>
+                        <div class="product-price">1 300,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="Souris Gaming RGB" data-price="1300">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="souris">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=300&h=200&fit=crop" alt="Souris Sans Fil">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Souris Sans Fil Ergonomique</h3>
+                        <p>Design confortable pour usage prolongé</p>
+                        <div class="product-price">600,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="Souris Sans Fil Ergonomique" data-price="600">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <!-- Unités Centrales -->
+                <div class="product-card" data-category="unites">
+                    <div class="product-image">
+                        <img src="https://secure.mdg.ca/img/sysbig_webp/en-CA/XXL/23539_1.webp?v=20241101112023" alt="PC Gaming">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>PC Gaming RTX 4070</h3>
+                        <p>Intel i7, 32GB RAM, 1TB SSD</p>
+                        <div class="product-price">4 000,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="PC Gaming RTX 4070" data-price="4000">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="unites">
+                    <div class="product-image">
+                        <img src="https://media.tera.ma/wp-content/uploads/2025/03/PC-BUREAU-HP-Pro-290-G9-MT-i5-12Th-Gen-5W7V0ES-tera.ma-3.jpg" alt="PC Bureau">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>PC Bureau Professionnel</h3>
+                        <p>Intel i5, 16GB RAM, 512GB SSD</p>
+                        <div class="product-price">1 400,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="PC Bureau Professionnel" data-price="1400">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <!-- Écrans -->
+                <div class="product-card" data-category="ecrans">
+                    <div class="product-image">
+                        <img src="pack.PNG" alt="Écran 4K">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Pack Pc Bureau</h3>
+                        <p>HP Pro 290 G9 - Intel Core I5 13TH</p>
+                        <div class="product-price">6 540.00 MAD</div>
+                        <button class="btn btn-secondary">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="ecrans">
+                    <div class="product-image">
+                        <img src="https://www.cdiscount.com/pdt2/5/1/6/1/300x300/msi1708275616516/rw/ecran-pc-gamer-msi-24-fhd-180hz-dalle-f.jpg" alt="Écran Gaming">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Écran Gaming 144Hz</h3>
+                        <p>24" Full HD, 1ms, FreeSync</p>
+                        <div class="product-price">1 199,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="Écran Gaming 144Hz" data-price="1199">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <!-- Accessoires -->
+                <div class="product-card" data-category="accessoires">
+                    <div class="product-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyFZ5IsS3F15osNzwxfbKXvEkyBQvxJH1RIg&s" alt="Casque Gaming">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Casque Gaming 7.1</h3>
+                        <p>Son surround, micro détachable</p>
+                        <div class="product-price">312,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="Casque Gaming 7.1" data-price="312">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="accessoires">
+                    <div class="product-image">
+                        <img src="https://play-lh.googleusercontent.com/QxpQbQUOn2XuaGDhwqyPP7XLWDxAWlNBX5uYZkRPTX6HC-oUR2jpkJ57Ia4lZzy_TUu2=w240-h480-rw" alt="Webcam HD">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Webcam HD 1080p</h3>
+                        <p>Autofocus, micro intégré</p>
+                        <div class="product-price">480,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="Webcam HD 1080p" data-price="480">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <!-- Nouveaux Produits Ajoutés -->
+                <div class="product-card" data-category="claviers">
+                    <div class="product-image">
+                        <img src="https://www.logitech.com/content/dam/logitech/en/products/keyboards/mx-keys/gallery/mx-keys-keyboard-top-view-graphite-us.png" alt="Pack Clavier Souris">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Pack Clavier Souris MK270</h3>
+                        <p>Sans fil, batterie longue durée</p>
+                        <div class="product-price">350,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="Pack Clavier Souris MK270" data-price="350">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="claviers">
+                    <div class="product-image">
+                        <img src="https://resource.logitech.com/w_800,c_lpad,ar_1:1,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/keyboards/mk220/gallery/mk220-gallery-01.png" alt="Pack MK220">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Pack Clavier Souris MK220</h3>
+                        <p>Compact et portable</p>
+                        <div class="product-price">249,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="Pack Clavier Souris MK220" data-price="249">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="accessoires">
+                    <div class="product-image">
+                        <img src="https://resource.logitech.com/w_800,c_lpad,ar_1:1,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/headsets/zone-900/gallery/zone-900-gallery-graphite-1.png" alt="Casque Pro">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Casque Pro Logitech</h3>
+                        <p>Réduction de bruit active</p>
+                        <div class="product-price">312,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="Casque Pro Logitech" data-price="312">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="souris">
+                    <div class="product-image">
+                        <img src="https://resource.logitech.com/w_800,c_lpad,ar_1:1,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/gallery/mx-master-3s-mouse-top-view-graphite.png" alt="MX Master 3S">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Souris MX Master 3S</h3>
+                        <p>Précision ultime, ergonomique</p>
+                        <div class="product-price">1 300,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="Souris MX Master 3S" data-price="1300">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="unites">
+                    <div class="product-image">
+                        <img src="https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c08109455.png" alt="Dell OptiPlex">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Dell OptiPlex 3040 - I5 6TH</h3>
+                        <p>8GB RAM, 256GB SSD</p>
+                        <div class="product-price">1 250,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="Dell OptiPlex 3040 - I5 6TH" data-price="1250">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="unites">
+                    <div class="product-image">
+                        <img src="https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c06958449.png" alt="HP Elite Desk">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>HP Elite Desk 800 G3 - I5 7TH</h3>
+                        <p>8GB RAM, 500GB HDD</p>
+                        <div class="product-price">1 400,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="HP Elite Desk 800 G3 - I5 7TH" data-price="1400">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="unites">
+                    <div class="product-image">
+                        <img src="https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c08254270.png" alt="HP ProDesk">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>HP ProDesk 400 G4 - I5 6500</h3>
+                        <p>8GB RAM, 256GB SSD</p>
+                        <div class="product-price">1 300,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="HP ProDesk 400 G4 - I5 6500" data-price="1300">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="unites">
+                    <div class="product-image">
+                        <img src="https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c07924876.png" alt="HP Workstation">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>HP Workstation Z440 E5-1650</h3>
+                        <p>16GB RAM, 512GB SSD, Puissant</p>
+                        <div class="product-price">4 000,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="HP Workstation Z440 E5-1650" data-price="4000">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="ecrans">
+                    <div class="product-image">
+                        <img src="https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c07962877.png" alt="HP All in One">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>HP PRO ONE 600 G2 - I5 6TH</h3>
+                        <p>All-in-One, écran 21.5"</p>
+                        <div class="product-price">2 250,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="HP PRO ONE 600 G2 - I5 6TH" data-price="2250">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="accessoires">
+                    <div class="product-image">
+                        <img src="https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c06528701.png" alt="Imprimante HP">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>HP LaserJet M236DW</h3>
+                        <p>Laser, WiFi, Recto-verso auto</p>
+                        <div class="product-price">2 350,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="HP LaserJet M236DW" data-price="2350">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="accessoires">
+                    <div class="product-image">
+                        <img src="https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c06528722.png" alt="HP M283FDN">
+                        <div class="product-overlay">
+                            <button class="btn btn-primary">Voir détails</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>HP Color LaserJet M283FDN</h3>
+                        <p>Couleur, Multifonction</p>
+                        <div class="product-price">5 200,00 MAD</div>
+                        <button class="btn btn-secondary add-to-cart" data-name="HP Color LaserJet M283FDN" data-price="5200">Ajouter au panier</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section id="apropos" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>À Propos d'EB DIGITAL SERVICES</h2>
+                    <p>Depuis notre création, EB DIGITAL SERVICES s'est imposé comme un partenaire de confiance pour les entreprises souhaitant réussir leur transformation numérique.</p>
+                    <p>Notre équipe d'experts passionnés combine créativité et expertise technique pour offrir des solutions digitales innovantes qui répondent aux besoins spécifiques de chaque client.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3>50+</h3>
+                            <p>Projets réalisés</p>
+                        </div>
+                        <div class="stat">
+                            <h3>25+</h3>
+                            <p>Clients satisfaits</p>
+                        </div>
+                        <div class="stat">
+                            <h3>5+</h3>
+                            <p>Années d'expérience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="about-graphic">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contactez-nous</h2>
+                <p>Prêt à transformer votre présence digitale ? Parlons-en !</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Téléphone</h4>
+                            <p>+212 7 51 54 99 49</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>ebdigitalservices@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Adresse</h4>
+                            <p>123 Avenue des Champs-Élysées<br>75008 Paris, France</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Votre email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="subject" name="subject" placeholder="Sujet" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Votre message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="contactSubmitBtn">
+                        <i class="fas fa-paper-plane"></i> Envoyer le message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EB DIGITAL SERVICES</h3>
+                    <p>Votre partenaire de confiance pour la transformation digitale.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Développement Web</a></li>
+                        <li><a href="#services">Applications Mobile</a></li>
+                        <li><a href="#services">E-commerce</a></li>
+                        <li><a href="#services">SEO & Marketing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens utiles</h4>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#apropos">À propos</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Mentions légales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> +212 7 51 54 99 49</p>
+                    <p><i class="fas fa-envelope"></i> ebdigitalservices@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i>www.ebdigitalservices.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EB DIGITAL SERVICES. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+                   
+    <!-- Section Contact -->
+
+    <section id="contact" class="contact">
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <h2>Contactez-nous</h2>
+
+                <p>Prêt à transformer votre présence digitale ? Parlons-en !</p>
+
+            </div>
+
+            <div class="contact-content">
+
+                <div class="contact-info">
+
+                    <div class="contact-item">
+
+                        <i class="fas fa-phone"></i>
+
+                        <div>
+
+                            <h4>Téléphone</h4>
+
+                            <p>+212 7 51 54 99 49</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="contact-item">
+
+                        <i class="fas fa-envelope"></i>
+
+                        <div>
+
+                            <h4>Email</h4>
+
+                            <p>ebdigitalservices@gmail.com</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="contact-item">
+
+                        <i class="fas fa-map-marker-alt"></i>
+
+                        <div>
+
+                            <h4>Adresse</h4>
+
+                            <p>123 Avenue des Champs-Élysées<br>75008 Paris, France</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <form class="contact-form">
+
+                    <div class="form-group">
+
+                        <input type="text" id="name" name="name" placeholder="Votre nom" required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <input type="email" id="email" name="email" placeholder="Votre email" required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <input type="text" id="subject" name="subject" placeholder="Sujet" required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <textarea id="message" name="message" placeholder="Votre message" rows="5" required></textarea>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Envoyer le message</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div class="footer-section">
+
+                    <h3>EB DIGITAL SERVICES</h3>
+
+                    <p>Votre partenaire de confiance pour la transformation digitale.</p>
+
+                    <div class="social-links">
+
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+
+                    </div>
+
+                </div>
+
+                <div class="footer-section">
+
+                    <h4>Services</h4>
+
+                    <ul>
+
+                        <li><a href="#services">Développement Web</a></li>
+
+                        <li><a href="#services">Applications Mobile</a></li>
+
+                        <li><a href="#services">E-commerce</a></li>
+
+                        <li><a href="#services">SEO & Marketing</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="footer-section">
+
+                    <h4>Liens utiles</h4>
+
+                    <ul>
+
+                        <li><a href="#accueil">Accueil</a></li>
+
+                        <li><a href="#apropos">À propos</a></li>
+
+                        <li><a href="#contact">Contact</a></li>
+
+                        <li><a href="#">Mentions légales</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="footer-section">
+
+                    <h4>Contact</h4>
+
+                    <p><i class="fas fa-phone"></i> +212 7 51 54 99 49</p>
+
+                    <p><i class="fas fa-envelope"></i> ebdigitalservices@gmail.com</p>
+
+                    <p><i class="fas fa-map-marker-alt"></i>www.ebdigitalservices.com</p>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>&copy; 2024 EB DIGITAL SERVICES. Tous droits réservés.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+
+
